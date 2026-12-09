@@ -1,7 +1,0 @@
- Lista de Imóveis da Caixa para venda - PR - Atualizada em 08/12/2026
-
- N° do imóvel;UF;Cidade;Bairro;Endereço;Preço;Valor de avaliação;Desconto;Financiamento;Descrição;Modalidade de venda;Link de acesso
-8444400123456;PR;CURITIBA;CIDADE INDUSTRIAL;RUA EXEMPLO, N. 100, APTO 12 BL 3;125.000,00;210.000,00;40,48;Sim;Apartamento, 0.00 de área total, 44.32 de área privativa, 0.00 de área do terreno, 2 qto(s), 1 vaga(s) na garagem, WC, A.S., Sala, Cozinha.;Venda Direta Online;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnOrigem=index&hdnimovel=8444400123456
-8444400654321;PR;LONDRINA;JARDIM DAS AMERICAS;AV. TESTE, N. 2000;289.500,00;385.000,00;24,81;Não;Casa, 180.00 de área total, 92.50 de área privativa, 250.00 de área do terreno, 3 qto(s), WC, Sala, Cozinha, 2 vaga(s) na garagem.;2º Leilão SFI - Edital Único;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnOrigem=index&hdnimovel=8444400654321
-8444400999999;PR;MARINGA;ZONA 7;RUA LOTE, QD 3 LT 9 - IMOVEL CAIXA;58.000,00;71.000,00;18,31;Não;Terreno, 0.00 de área total, 0.00 de área privativa, 360.00 de área do terreno.;Licitação Aberta;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnOrigem=index&hdnimovel=8444400999999
-;;;;;;;;;;;
