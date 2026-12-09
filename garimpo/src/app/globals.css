@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --color-ink-50: #f4f6fa;
+  --color-ink-100: #e6eaf2;
+  --color-ink-200: #cbd3e1;
+  --color-ink-400: #7d8aa3;
+  --color-ink-500: #56637c;
+  --color-ink-700: #263049;
+  --color-ink-800: #172036;
+  --color-ink-900: #0b1220;
+  --color-ink-950: #060a14;
+  --color-gold-50: #fff9eb;
+  --color-gold-100: #feefc7;
+  --color-gold-200: #fde08a;
+  --color-gold-300: #fcc94d;
+  --color-gold-400: #fbb424;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-sand: #f7f5f0;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-sand text-ink-900 antialiased; }
+
+@utility card { @apply rounded-2xl border border-ink-100 bg-white shadow-[0_1px_2px_rgba(11,18,32,.04)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ink-900 text-white hover:bg-ink-700 active:scale-[.98]; }
+@utility btn-gold { @apply btn bg-gold-400 text-ink-900 hover:bg-gold-300 active:scale-[.98]; }
+@utility btn-secondary { @apply btn border border-ink-200 bg-white text-ink-700 hover:bg-ink-50; }
+@utility btn-ghost { @apply btn text-ink-500 hover:bg-ink-50 hover:text-ink-900; }
+@utility input { @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-ink-400 focus:border-gold-500 focus:ring-4 focus:ring-gold-100; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink-700; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
+@utility tabular { font-variant-numeric: tabular-nums; }
+
+.grain {
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
