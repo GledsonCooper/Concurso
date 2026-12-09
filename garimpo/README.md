@@ -42,15 +42,8 @@ Código em `src/lib/score.ts`, com testes em `tests/`.
 
 ---
 
-## Ver funcionando agora (modo demonstração)
-
-Sem nenhuma configuração, o site roda com cerca de 520 imóveis fictícios e login liberado:
-
-```bash
-cd garimpo
-npm install
-npm run dev        # http://localhost:3000
-```
+## Somente imóveis reais
+O site não tem dados fictícios: tudo o que aparece vem das coletas automáticas. Sem o Supabase configurado, ele mostra apenas uma tela com os passos de configuração. Depois de configurar, rode a primeira coleta (passo 4) para os imóveis aparecerem.
 
 ## Colocar no ar (cerca de 20 minutos, custo zero)
 
@@ -86,7 +79,7 @@ O workflow `.github/workflows/garimpo-scrape.yml` (na raiz do repositório) roda
 
 Para a primeira coleta, vá em **Actions → Garimpo · coleta → Run workflow**.
 
-Quer testar o banco antes da primeira coleta real? Rode `npm run seed:demo` (com as variáveis no `.env.local`) para carregar os imóveis fictícios, e `npm run seed:demo -- --clean` para removê-los depois.
+Para rodar a coleta no seu computador: preencha o `.env.local` e execute `npm run scrape` (ou `SCRAPE_UFS=PR npm run scrape` para testar com um estado só).
 
 ---
 
@@ -113,7 +106,6 @@ A primeira fonte é a **lista pública de imóveis à venda da Caixa** (CSV ofic
 npm run dev          # desenvolvimento
 npm test             # testes do parser e do Score
 npm run scrape       # coleta (SCRAPE_UFS=PR,SC para só alguns estados; DRY_RUN=1 para simular)
-npm run seed:demo    # popula o Supabase com dados fictícios
 npm run build        # build de produção
 ```
 
@@ -121,17 +113,11 @@ npm run build        # build de produção
 ```
 garimpo/
 ├─ supabase/schema.sql        tabelas, RLS e funções
-├─ scripts/                   coletor (scrape.ts), seed e pipeline de gravação e alertas
+├─ scripts/                   coletor (scrape.ts) e pipeline de gravação e alertas
 ├─ src/lib/ingest/            adaptadores de fonte, normalização e mediana regional
 ├─ src/lib/score.ts           Score Garimpo
-├─ src/lib/data.ts            acesso a dados (Supabase ou modo demo)
+├─ src/lib/data.ts            acesso a dados (Supabase)
 ├─ src/app/(app)/             telas logadas: imoveis, carteira, radar, mapa, admin
 └─ src/app/                   landing, planos, login e cadastro
 ```
 
-## Telas
-| | |
-|---|---|
-| ![Início](docs/screenshots/home.png) | ![Oportunidades](docs/screenshots/imoveis.png) |
-| ![Imóvel](docs/screenshots/detalhe.png) | ![Admin](docs/screenshots/admin.png) |
-| ![Carteira](docs/screenshots/carteira.png) | ![Mapa](docs/screenshots/mapa.png) |

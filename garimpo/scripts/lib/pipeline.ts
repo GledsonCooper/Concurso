@@ -38,8 +38,6 @@ async function loadExisting(db: SupabaseClient, source: string) {
 
 export interface RunOptions {
   ufs?: string[];
-  /** Data de "primeira vez visto" e preço anterior simulados (usado apenas pelo seed de demonstração). */
-  overrides?: Map<string, { firstSeen?: string; prev?: number | null }>;
   dryRun?: boolean;
 }
 
@@ -76,9 +74,8 @@ export async function runSource(db: SupabaseClient, adapter: SourceAdapter, opts
 
     for (const it of unique) {
       const ex = existing.get(it.external_id);
-      const ov = opts.overrides?.get(it.external_id);
       const id = ex?.listing_id ?? randomUUID();
-      const prevPrice = ex && ex.price !== it.price ? ex.price : (ov?.prev ?? null);
+      const prevPrice = ex && ex.price !== it.price ? ex.price : null;
       const e = enrich(it, market, prevPrice);
       const row: Record<string, unknown> = {
         id,
@@ -101,7 +98,7 @@ export async function runSource(db: SupabaseClient, adapter: SourceAdapter, opts
         accepts_fgts: it.accepts_fgts,
         ...e,
         status: ex?.status === "hidden" ? "hidden" : "active",
-        first_seen_at: ex?.first_seen_at ?? ov?.firstSeen ?? now,
+        first_seen_at: ex?.first_seen_at ?? now,
         last_seen_at: now,
         updated_at: now,
       };
@@ -115,8 +112,7 @@ export async function runSource(db: SupabaseClient, adapter: SourceAdapter, opts
       if (!ex) {
         stats.inserted++;
         newIds.push(id);
-        if (ov?.prev) historyRows.push({ listing_id: id, price: ov.prev, appraisal: it.appraisal, recorded_at: ov.firstSeen ?? now });
-        historyRows.push({ listing_id: id, price: it.price, appraisal: it.appraisal, recorded_at: ov?.prev ? now : (ov?.firstSeen ?? now) });
+        historyRows.push({ listing_id: id, price: it.price, appraisal: it.appraisal, recorded_at: now });
       } else {
         stats.updated++;
         if (ex.price !== it.price) historyRows.push({ listing_id: id, price: it.price, appraisal: it.appraisal });

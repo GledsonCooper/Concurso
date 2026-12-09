@@ -1,7 +1,6 @@
 "use server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { IS_DEMO } from "@/lib/config";
 import { createClient } from "@/lib/supabase/server";
 
 export type FormState = { error?: string; success?: string } | undefined;
@@ -17,7 +16,6 @@ const safeNext = (n: FormDataEntryValue | null) => {
 };
 
 export async function signIn(_: FormState, formData: FormData): Promise<FormState> {
-  if (IS_DEMO) redirect("/imoveis");
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: String(formData.get("email")), password: String(formData.get("password")) });
   if (error) return { error: error.message.includes("Invalid") ? "E-mail ou senha incorretos." : error.message.includes("confirm") ? "Confirme seu e-mail antes de entrar (veja sua caixa de entrada)." : error.message };
@@ -25,7 +23,6 @@ export async function signIn(_: FormState, formData: FormData): Promise<FormStat
 }
 
 export async function signUp(_: FormState, formData: FormData): Promise<FormState> {
-  if (IS_DEMO) redirect("/imoveis");
   const password = String(formData.get("password"));
   if (password.length < 8) return { error: "A senha precisa ter pelo menos 8 caracteres." };
   const supabase = await createClient();
@@ -40,7 +37,6 @@ export async function signUp(_: FormState, formData: FormData): Promise<FormStat
 }
 
 export async function signInWithGoogle(formData: FormData) {
-  if (IS_DEMO) redirect("/imoveis");
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
@@ -51,7 +47,6 @@ export async function signInWithGoogle(formData: FormData) {
 }
 
 export async function resetPassword(_: FormState, formData: FormData): Promise<FormState> {
-  if (IS_DEMO) return { success: "Modo demonstração: nenhum e-mail enviado." };
   const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(String(formData.get("email")), { redirectTo: `${await origin()}/auth/callback?next=/auth/nova-senha` });
   return { success: "Se houver uma conta com esse e-mail, você receberá um link para criar uma nova senha." };
@@ -61,7 +56,6 @@ export async function updatePassword(_: FormState, formData: FormData): Promise<
   const password = String(formData.get("password"));
   if (password.length < 8) return { error: "A senha precisa ter pelo menos 8 caracteres." };
   if (password !== String(formData.get("confirm"))) return { error: "As senhas não conferem." };
-  if (IS_DEMO) redirect("/imoveis");
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: error.message };
@@ -69,9 +63,7 @@ export async function updatePassword(_: FormState, formData: FormData): Promise<
 }
 
 export async function signOut() {
-  if (!IS_DEMO) {
-    const supabase = await createClient();
-    await supabase.auth.signOut();
-  }
+  const supabase = await createClient();
+  await supabase.auth.signOut();
   redirect("/");
 }

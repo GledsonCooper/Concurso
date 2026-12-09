@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { GOOGLE_AUTH, IS_DEMO } from "@/lib/config";
+import { GOOGLE_AUTH } from "@/lib/config";
 import { signInWithGoogle } from "@/app/(auth)/actions";
 
 export function AuthShell({ title, subtitle, children, footer, next }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode; next?: string }) {
@@ -29,8 +29,7 @@ export function AuthShell({ title, subtitle, children, footer, next }: { title: 
           <div className="mb-8 lg:hidden"><Logo /></div>
           <h1 className="display text-3xl font-semibold">{title}</h1>
           {subtitle && <p className="mt-1.5 text-ink-500">{subtitle}</p>}
-          {IS_DEMO && <p className="mt-4 rounded-xl bg-gold-50 px-3 py-2 text-sm text-gold-700">Modo demonstração: qualquer e-mail e senha entram.</p>}
-          {(GOOGLE_AUTH || IS_DEMO) && (
+          {GOOGLE_AUTH && (
             <>
               <form action={signInWithGoogle} className="mt-6">
                 <input type="hidden" name="next" value={next ?? ""} />
@@ -42,7 +41,7 @@ export function AuthShell({ title, subtitle, children, footer, next }: { title: 
               <div className="my-6 flex items-center gap-3 text-xs text-ink-400"><span className="h-px flex-1 bg-ink-100" />ou com e-mail<span className="h-px flex-1 bg-ink-100" /></div>
             </>
           )}
-          <div className={GOOGLE_AUTH || IS_DEMO ? "" : "mt-6"}>{children}</div>
+          <div className={GOOGLE_AUTH ? "" : "mt-6"}>{children}</div>
           {footer && <div className="mt-6 text-center text-sm text-ink-500">{footer}</div>}
           <p className="mt-10 text-center text-xs text-ink-400"><Link href="/" className="hover:text-ink-700">← Voltar ao início</Link></p>
         </div>

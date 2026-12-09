@@ -4,8 +4,8 @@ export const BRAND = {
   short: "Radar de imóveis abaixo do mercado para investidores",
 };
 
-/** Sem Supabase configurado, o app roda em modo demonstração com dados fictícios. */
-export const IS_DEMO = !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+/** O site só funciona com o Supabase configurado: todos os imóveis vêm das coletas reais. */
+export const SUPABASE_READY = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 /** Liga o paywall quando a assinatura for lançada. No MVP, todo usuário logado tem acesso total. */
 export const PAYWALL_ENABLED = process.env.NEXT_PUBLIC_PAYWALL === "true";

@@ -41,7 +41,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
               {stats.active.toLocaleString("pt-BR")} imóveis abaixo do mercado
             </h1>
             <p className="mt-1.5 text-ink-500">
-              Desconto médio de <strong className="text-emerald-700">{percent(stats.avg_discount)}</strong> · atualizado {relativeDays(stats.last_update)}
+              Desconto médio de <strong className="text-emerald-700">{percent(stats.avg_discount)}</strong>{stats.last_update && <> · atualizado {relativeDays(stats.last_update)}</>}
               {nextUpdate && <> · próxima varredura {nextUpdate.toLocaleDateString("pt-BR", { weekday: "long" })}</>}
             </p>
           </div>
@@ -93,7 +93,12 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
 
       <FilterBar key={JSON.stringify(f)} initial={f} total={total} />
 
-      {items.length === 0 ? (
+      {stats.active === 0 ? (
+        <div className="card flex flex-col items-center px-6 py-16 text-center">
+          <p className="display text-2xl font-semibold">A primeira varredura ainda não terminou</p>
+          <p className="mt-2 max-w-md text-ink-500">Os imóveis aparecem aqui assim que a coleta automática terminar. Ela roda a cada {SCRAPE_INTERVAL_DAYS} dias.</p>
+        </div>
+      ) : items.length === 0 ? (
         <div className="card flex flex-col items-center px-6 py-16 text-center">
           <p className="display text-2xl font-semibold">Nenhum imóvel com esses filtros</p>
           <p className="mt-2 max-w-md text-ink-500">Crie um alerta desta busca e avisamos por e-mail quando aparecer algo que encaixe. A cada {SCRAPE_INTERVAL_DAYS} dias chegam imóveis novos.</p>

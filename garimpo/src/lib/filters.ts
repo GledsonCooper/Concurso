@@ -93,7 +93,7 @@ function norm(s: string | null | undefined) {
   return (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-/** Mesma regra usada pelo modo demo e pelos alertas do coletor. */
+/** Regra usada pelos alertas do coletor. */
 export function matchesFilters(l: Listing, f: Partial<Filters>, now = Date.now()): boolean {
   if (f.uf && l.uf !== f.uf) return false;
   if (f.city && norm(l.city) !== norm(f.city)) return false;

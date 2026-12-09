@@ -30,7 +30,7 @@ export default async function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Atualizado {relativeDays(stats.last_update)} · {stats.new_week} novos esta semana
+              {stats.last_update ? <>Atualizado {relativeDays(stats.last_update)} · {stats.new_week} novos esta semana</> : <>Primeira varredura em andamento</>}
             </p>
             <h1 className="display mt-6 text-5xl font-medium leading-[1.02] sm:text-6xl lg:text-7xl">
               Imóveis <em className="font-normal text-gold-300">bem abaixo</em> do preço de mercado.
@@ -62,7 +62,15 @@ export default async function Home() {
             </dl>
           </div>
 
-          {/* vitrine borrada */}
+          {/* vitrine borrada com imóveis reais */}
+          {teasers.length === 0 ? (
+            <div className="flex items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-10 text-center">
+              <div>
+                <p className="display text-2xl">A primeira varredura está rodando</p>
+                <p className="mt-2 text-sm text-white/60">Os imóveis aparecem aqui assim que a coleta terminar. Crie sua conta para ser avisado.</p>
+              </div>
+            </div>
+          ) : (
           <div className="relative">
             <div className="grid grid-cols-2 gap-4 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
               {teasers.slice(0, 6).map((t, i) => (
@@ -85,6 +93,7 @@ export default async function Home() {
               </Link>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -164,19 +173,19 @@ export default async function Home() {
         </div>
         <div className="card relative overflow-hidden p-6">
           <div className="flex items-center gap-4">
-            <ScoreRing score={91} size={84} />
+            <ScoreRing score={100} size={84} />
             <div>
-              <p className="chip bg-emerald-600 text-white">Imperdível</p>
-              <p className="display mt-1 text-2xl font-semibold">Apartamento · 2 quartos</p>
-              <p className="text-sm text-ink-500">Exemplo ilustrativo</p>
+              <p className="chip bg-emerald-600 text-white">0 a 100</p>
+              <p className="display mt-1 text-2xl font-semibold">Como o Score é calculado</p>
+              <p className="text-sm text-ink-500">Pesos de cada critério na nota final</p>
             </div>
           </div>
           <div className="mt-6 space-y-3">
-            {[["Desconto sobre a avaliação", 42, 45], ["Preço/m² contra a região", 27, 30], ["Financiamento e FGTS", 12, 12], ["Facilidade de compra", 8, 8], ["Queda recente de preço", 2, 5]].map(([l, v, m]) => (
+            {[["Desconto sobre a avaliação", 45, 45], ["Preço/m² contra a região", 30, 45], ["Financiamento e FGTS", 12, 45], ["Facilidade de compra", 8, 45], ["Queda recente de preço", 5, 45]].map(([l, v, m]) => (
               <div key={l as string}>
                 <div className="flex justify-between text-sm">
                   <span>{l}</span>
-                  <span className="tabular text-ink-500">{v}/{m}</span>
+                  <span className="tabular text-ink-500">até {v} pts</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-ink-50">
                   <div className="h-full rounded-full bg-gold-500" style={{ width: `${((v as number) / (m as number)) * 100}%` }} />

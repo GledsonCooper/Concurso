@@ -9,7 +9,6 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "scrape": "tsx scripts/scrape.ts",
-    "seed:demo": "tsx scripts/seed-demo.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

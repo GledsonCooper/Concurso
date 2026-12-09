@@ -3,18 +3,12 @@ import { LogOut } from "lucide-react";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
 import { signOut } from "@/app/(auth)/actions";
-import { IS_DEMO } from "@/lib/config";
 import type { Viewer } from "@/lib/types";
 
 export function AppHeader({ viewer }: { viewer: Viewer }) {
   const initials = (viewer.name || viewer.email).split(/[\s@.]/).filter(Boolean).slice(0, 2).map((s) => s[0]?.toUpperCase()).join("");
   return (
     <>
-      {IS_DEMO && (
-        <div className="bg-gold-400 px-4 py-1.5 text-center text-xs font-medium text-ink-900">
-          Modo demonstração com imóveis fictícios. Configure o Supabase para usar dados reais (veja o README).
-        </div>
-      )}
       <header className="sticky top-0 z-40 border-b border-ink-100/80 bg-sand/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
           <Logo href="/imoveis" />
